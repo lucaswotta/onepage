@@ -3,21 +3,35 @@ updates:
   - package-ecosystem: gradle
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      gradle:
+        patterns: ["*"]
     commit-message:
       prefix: build
       include: scope
   - package-ecosystem: cargo
     directory: /native/adblock
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      cargo:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # jni 0.22 changes the API used by native/adblock; needs a code migration
+      - dependency-name: jni
+        update-types: [version-update:semver-minor]
     commit-message:
       prefix: build
       include: scope
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
     commit-message:
       prefix: ci
       include: scope
